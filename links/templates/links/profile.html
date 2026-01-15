@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ profile.theme }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ profile.display_name }}</title>
+  <style>
+    :root {
+      --bg: #f0f2f5;
+      --text: #1a1a2e;
+      --subtext: #6b7280;
+      --btn-bg: #ffffff;
+      --btn-border: #e5e7eb;
+      --btn-hover: #f9fafb;
+      --btn-text: #1a1a2e;
+      --shadow: 0 1px 3px rgba(0,0,0,.08);
+      --shadow-hover: 0 4px 14px rgba(0,0,0,.12);
+    }
+    [data-theme="dark"] {
+      --bg: #0f0f1a;
+      --text: #f9fafb;
+      --subtext: #9ca3af;
+      --btn-bg: #1a1a2e;
+      --btn-border: #2d2d45;
+      --btn-hover: #22223a;
+      --btn-text: #f9fafb;
+      --shadow: 0 1px 3px rgba(0,0,0,.3);
+      --shadow-hover: 0 4px 14px rgba(0,0,0,.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 3rem 1rem 4rem;
+    }
+    .page {
+      width: 100%;
+      max-width: 480px;
+    }
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .avatar-placeholder {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #fff;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+    }
+    .display-name {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: .375rem;
+    }
+    .bio {
+      color: var(--subtext);
+      font-size: .9rem;
+      line-height: 1.55;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .9rem 1.25rem;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 12px;
+      color: var(--btn-text);
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 500;
+      transition: background .15s ease, transform .12s ease, box-shadow .15s ease;
+      box-shadow: var(--shadow);
+    }
+    .link-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .link-btn:active { transform: translateY(0); }
+    .emoji { font-size: 1.1rem; line-height: 1; }
+    .empty { text-align: center; color: var(--subtext); margin-top: 2rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="profile-header">
+      {% if profile.avatar_url %}
+        <img class="avatar" src="{{ profile.avatar_url }}" alt="{{ profile.display_name }}">
+      {% else %}
+        <div class="avatar-placeholder">{{ profile.display_name|first|upper }}</div>
+      {% endif %}
+      <h1 class="display-name">{{ profile.display_name }}</h1>
+      {% if profile.bio %}
+        <p class="bio">{{ profile.bio }}</p>
+      {% endif %}
+    </div>
+
+    <div class="links-list">
+      {% for link in links %}
+        <a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+          {% if link.emoji %}<span class="emoji">{{ link.emoji }}</span>{% endif %}
+          {{ link.title }}
+        </a>
+      {% empty %}
+        <p class="empty">No links yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
