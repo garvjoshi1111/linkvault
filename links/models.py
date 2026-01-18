@@ -29,3 +29,15 @@ class Link(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.profile})"
+
+
+class LinkClick(models.Model):
+    link = models.ForeignKey(Link, on_delete=models.CASCADE, related_name="clicks")
+    clicked_at = models.DateTimeField(auto_now_add=True)
+    referrer = models.URLField(blank=True)
+
+    class Meta:
+        ordering = ["-clicked_at"]
+
+    def __str__(self):
+        return f"Click on '{self.link.title}' at {self.clicked_at:%Y-%m-%d %H:%M}"

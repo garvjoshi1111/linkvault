@@ -124,7 +124,7 @@
 
     <div class="links-list">
       {% for link in links %}
-        <a class="link-btn" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+        <a class="link-btn" href="{% url 'link_redirect' link.pk %}" target="_blank" rel="noopener noreferrer">
           {% if link.emoji %}<span class="emoji">{{ link.emoji }}</span>{% endif %}
           {{ link.title }}
         </a>
