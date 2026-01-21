@@ -1,6 +1,7 @@
 from django.contrib import admin
+from django.db.models import Count
 
-from .models import Link, Profile
+from .models import Link, LinkClick, Profile
 
 
 class LinkInline(admin.TabularInline):
@@ -18,6 +19,20 @@ class ProfileAdmin(admin.ModelAdmin):
 
 @admin.register(Link)
 class LinkAdmin(admin.ModelAdmin):
-    list_display = ("title", "profile", "url", "order", "is_active", "created_at")
+    list_display = ("title", "profile", "url", "order", "is_active", "click_count", "created_at")
     list_filter = ("profile", "is_active")
     ordering = ("profile", "order")
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(_click_count=Count("clicks"))
+
+    @admin.display(description="Clicks", ordering="_click_count")
+    def click_count(self, obj):
+        return obj._click_count
+
+
+@admin.register(LinkClick)
+class LinkClickAdmin(admin.ModelAdmin):
+    list_display = ("link", "clicked_at", "referrer")
+    list_filter = ("link__profile",)
+    readonly_fields = ("link", "clicked_at", "referrer")
