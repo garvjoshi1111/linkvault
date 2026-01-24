@@ -8,6 +8,7 @@ class LinkInline(admin.TabularInline):
     model = Link
     extra = 1
     fields = ("title", "url", "emoji", "order", "is_active")
+    ordering = ("order",)
 
 
 @admin.register(Profile)
